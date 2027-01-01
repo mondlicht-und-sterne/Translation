@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Bloom</title>
+  <meta http-equiv='Content-Type' content='text/html; charset=utf-8'>
+  <style>
+
+
+/*
+Based on Minimal CSS (minimalcss.com) under the MIT license.
+*/
+
+/* Reset */
+* { margin: 0; padding: 0; -webkit-box-sizing: border-box; -moz-box-sizing: border-box; box-sizing: border-box; }
+
+/* Layout */
+body { font: 14px/20px -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+
+.container { position: relative; max-width: 90%; margin: 0 auto; }
+
+/* Typography */
+a { color: #105CB6; text-decoration: none; }
+a:hover, a:focus { color: #105CB6; text-decoration: underline; }
+a:active { color: #105CB6; }
+
+h1 { font-size: 24px; line-height: 20px; margin: 10px 0; }
+h2 { font-size: 20px; line-height: 20px; margin: 10px 0; }
+h3 { font-size: 16px; line-height: 20px; margin: 10px 0; }
+h4 { font-size: 14px; line-height: 20px; margin: 10px 0; }
+h5 { font-size: 12px; line-height: 20px; margin: 10px 0; }
+h5 { font-size: 10px; line-height: 20px; margin: 10px 0; }
+
+p { margin-bottom: 10px; }
+
+.float-left     { float: left; }
+.float-right    { float: right; }
+img.float-left  { float: left; margin: 0 20px 20px 0; }
+img.float-right { float: right; margin: 0 0 20px 20px; }
+img.center      { margin: 0 auto; display: block; }
+
+.text-left    { text-align: left; }
+.text-center  { text-align: center; }
+.text-right   { text-align: right; }
+.text-justify { text-align: justify; }
+
+/* List */
+ul { list-style-position:inside; }
+ol { list-style-position:inside; }
+
+/* Table */
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+th { font-weight: bold; }
+tfoot { font-style: italic; }
+
+/* Metadata part */
+
+.metadata {
+  margin-top: 15px;
+  margin-bottom: 10px;
+  font-size: 90%;
+}
+table.metadata td {
+  padding-right: 20px;
+}
+
+.stats {
+  padding-top: 5px;
+  padding-bottom: 20px;
+}
+.graph {
+  width: 100%;
+}
+.graph div { float: left; }
+.graph div:first-child { border-top-left-radius: 3px; border-bottom-left-radius: 3px; }
+.graph div:last-child { border-top-right-radius: 3px; border-bottom-right-radius: 3px; }
+.legend {
+  font-size: smaller;
+  padding-top: 12px;
+  text-align: center;
+}
+
+/* Translations */
+table.translations {
+  width: 100%;
+  table-layout: fixed;
+}
+table.translations th, table.translations td {
+  padding: 5px 10px;
+  vertical-align: top;
+  border-bottom: 1px solid #F1F1F1;
+}
+table.translations th {
+  text-align: left;
+}
+table.translations th:first-child, table.translations td:first-child { padding-left: 0; }
+table.translations th:last-child, table.translations td:last-child { padding-right: 0; }
+
+.with-comments td {
+  border-bottom: none !important;
+}
+tr.comments div {
+  float: left;
+  max-width: 90%;
+  font-size: smaller;
+}
+tr.comments div p:last-child { margin-bottom: 0; }
+tr.comments td { padding-top: 0; }
+
+.id {
+  font-size: smaller;
+}
+
+.msgctxt {
+  font-size: smaller;
+  border-radius: 2px;
+  padding: 2px 4px;
+  margin-right: 4px;
+}
+
+
+/* Colors */
+
+body { background-color: #fff; color: #333; }
+
+.percent-done    { background-color: rgb(146, 236, 106); height: 10px; }
+.percent-fuzzy   { background-color: rgb(255, 149, 0); height: 10px; }
+.percent-untrans { background-color: #F1F1F1; height: 10px; }
+.legend          { color: #aaa; }
+.id              { color: #aaa; }
+tr.comments div  { color: #aaa; }
+.fuzzy .tra      { color: rgb(230, 134, 0); }
+
+.msgctxt         { color: rgb(70, 109, 137); background-color: rgb(217, 232, 242); }
+
+
+@media (prefers-color-scheme: dark) {
+    body             { background-color: rgb(45, 42, 41); color: #eee; }
+    .percent-untrans { background-color: rgba(255, 255, 255, 0.3); }
+    .legend          { color: rgba(255, 255, 255, 0.6); }
+    .id              { color: rgba(255, 255, 255, 0.6); }
+    tr.comments div  { color: rgba(255, 255, 255, 0.6); }
+    .fuzzy .tra      { color: rgb(253, 178, 72); }
+    .msgctxt         { color: rgb(180, 222, 254); background-color: rgba(67, 94, 147, 0.6); }
+    table.translations th, table.translations td { border-bottom: 1px solid #333; }
+}
+
+
+  </style>
+</head>
+<body>
+<div class='container'>
+<table class='metadata'>
+<tr><td>Projekt:</td><td>Bloom</td></tr>
+<tr><td>Sprache:</td><td>Deutsch</td></tr>
+</table>
+<div class='stats'>
+  <div class='graph'>
+    <div class='percent-done' style='width: 94.3231%'>&nbsp;</div>
+    <div class='percent-untrans' style='width: 5.67686%'>&nbsp;</div>
+  </div>
+  <div class='legend'>Übersetzt: 216 von 229 (94 %)  •  Verbleibend: 13  </div>
+</div>
+<table class='translations'>
+  <thead>
+    <tr>
+      <th>Quelltext — Englisch</th>
+      <th>Übersetzung – Deutsch</th>
+    </tr>
+  </thead>
+  <tbody>
+<tr class='i'>
+<td class='src'  lang='en'>
+Bloom</td>
+<td class='tra'  lang='de'>
+Bloom</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Health Tracker</td>
+<td class='tra'  lang='de'>
+Gesundheits-Tracker</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Track your menstrual cycle and symptoms</td>
+<td class='tra'  lang='de'>
+Verfolge Deine Menstruationszyklus und Deine Symptome</td>
+</tr>
+<tr class='i untrans'>
+<td class='src'  lang='en'>
+period;menstruation;health;tracker;cycle;</td>
+<td class='tra'  lang='de'>
+</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Bloom is a private and native cycle tracker</td>
+<td class='tra'  lang='de'>
+Bloom ist ein privater und nativer Zyklustracker</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+oatbiscuit</td>
+<td class='tra'  lang='de'>
+oatbiscuit</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Bloom is a private and native cycle tracker. It helps you understand your body's patterns by predicting upcoming periods and ovulation days without ever sending your data to the cloud.</td>
+<td class='tra'  lang='de'>
+Bloom ist ein privater und nativer Zyklustracker. Er hilft Dir, die Muster Deines Körpers zu verstehen, indem er kommende Perioden und Eisprungtage vorhersagt, ohne Deine Daten jemals in die Cloud zu senden.</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Features:</td>
+<td class='tra'  lang='de'>
+Funktionen:</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Predict upcoming periods and ovulation days using a rolling median of your last 6 cycles.</td>
+<td class='tra'  lang='de'>
+Vorhersage künftiger Perioden und Eisprungtage anhand einer gleitenden Medianwert-Analyse Deiner letzten 6 Zyklen.</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Log basal body temperature, cervical mucus, and ovulation test (OPK) results.</td>
+<td class='tra'  lang='de'>
+Protokolle der basalen Körpertemperatur, des Zervixschleims und der Ergebnisse von Eisprungtests (OPK).</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Keep track of physical symptoms and daily notes.</td>
+<td class='tra'  lang='de'>
+Verfolge körperliche Symptome und tägliche Notizen.</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+View personalised insights, including your average cycle length, regularity, and symptom patterns by cycle day.</td>
+<td class='tra'  lang='de'>
+Zeigt personalisierte Einblicke an, einschließlich Deiner durchschnittlichen Zykluslänge, Regelmäßigkeit und Symptommuster nach Zyklustag.</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Track pregnancy with LMP-based due dates, gestational age, and pregnancy history.</td>
+<td class='tra'  lang='de'>
+Verfolge die Schwangerschaft mit LMP-basierten Fälligkeitsterminen, Gestationsalter und Schwangerschaftsgeschichte.</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+All data is stored locally on your device using SQLite. No accounts, no clouds, no tracking.</td>
+<td class='tra'  lang='de'>
+Alle Daten werden lokal auf Deinem Gerät mit SQLite gespeichert. Keine Konten, keine Clouds, kein Tracking.</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+period</td>
+<td class='tra'  lang='de'>
+Zeitraum</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+menstruation</td>
+<td class='tra'  lang='de'>
+Menstruation</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+health</td>
+<td class='tra'  lang='de'>
+Gesundheit</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+tracker</td>
+<td class='tra'  lang='de'>
+Tracker</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+cycle</td>
+<td class='tra'  lang='de'>
+Zyklus</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Track your cycle with the calendar</td>
+<td class='tra'  lang='de'>
+Verfolge Deinen Zyklus mit dem Kalender</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Log detailed symptoms and body signs</td>
+<td class='tra'  lang='de'>
+Protokolliere detaillierte Symptome und körperliche Anzeichen</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+View insights and cycle regularity</td>
+<td class='tra'  lang='de'>
+Anzeigen von Erkenntnissen und Zyklusstabilität</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+View and search your daily notes</td>
+<td class='tra'  lang='de'>
+Zeigt Deine täglichen Notizen an und durchsucht sie</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Track your pregnancy</td>
+<td class='tra'  lang='de'>
+Verfolge deine Schwangerschaft</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Change default settings and import/export data</td>
+<td class='tra'  lang='de'>
+Standardeinstellungen ändern und importiert/exportiert Daten</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Custom Cycle Length</td>
+<td class='tra'  lang='de'>
+Benutzerdefinierte Zykluslänge</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Set to 0 to use the rolling median. Set to a number (15-60) to override.</td>
+<td class='tra'  lang='de'>
+Setze den Wert auf 0, um den gleitenden Median zu verwenden. Setze den Wert auf eine Zahl (15–60), um die Standardeinstellung zu überschreiben.</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Custom Period Length</td>
+<td class='tra'  lang='de'>
+Benutzerdefinierte Dauer der Zeiträume</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Set to 0 to use the rolling median. Set to a number (1-14) to override.</td>
+<td class='tra'  lang='de'>
+Setze den Wert auf 0, um den gleitenden Median zu verwenden. Setze den Wert auf eine Zahl (1–14), um die Einstellung zu überschreiben.</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Custom Luteal Phase Length</td>
+<td class='tra'  lang='de'>
+Individuelle Länge der Lutealphase</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+The number of days between ovulation and the next period.</td>
+<td class='tra'  lang='de'>
+Die Anzahl der Tage zwischen dem Eisprung und der nächsten Periode.</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Week Start Day</td>
+<td class='tra'  lang='de'>
+Starttag der Woche</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Which day the week starts on (monday or sunday).</td>
+<td class='tra'  lang='de'>
+An welchem Tag beginnt die Woche (Montag oder Sonntag).</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Reminder Hour</td>
+<td class='tra'  lang='de'>
+Erinnerungsstunde</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+The hour of the day (0-23) to send the period reminder.</td>
+<td class='tra'  lang='de'>
+Die Tageszeit (0–23), zu der die Periodenerinnerung gesendet werden soll.</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Last Period Reminder</td>
+<td class='tra'  lang='de'>
+Erinnerung an die letzte Periode</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+The date (YYYY-MM-DD) when the last period reminder was sent.</td>
+<td class='tra'  lang='de'>
+Das Datum (JJJJ-MM-TT), an dem die letzte Perioden-Erinnerung gesendet wurde.</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Clear Day</td>
+<td class='tra'  lang='de'>
+Tag löschen</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Log Period</td>
+<td class='tra'  lang='de'>
+Protokollzeitraum</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Cycle</td>
+<td class='tra'  lang='de'>
+Zyklus</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Period Day</td>
+<td class='tra'  lang='de'>
+Tag der Periode</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Mark this day as a bleeding day</td>
+<td class='tra'  lang='de'>
+Markiere diesen Tag als einen blutigen Tag</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Flow</td>
+<td class='tra'  lang='de'>
+Fluss</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+None</td>
+<td class='tra'  lang='de'>
+Nichts</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Spotting</td>
+<td class='tra'  lang='de'>
+Blutungen</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Light</td>
+<td class='tra'  lang='de'>
+Leicht</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Medium</td>
+<td class='tra'  lang='de'>
+Mittel</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Heavy</td>
+<td class='tra'  lang='de'>
+Schwer</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Body</td>
+<td class='tra'  lang='de'>
+Körper</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Ovulation Test (OPK)</td>
+<td class='tra'  lang='de'>
+Eisprungtest (OPK)</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Not Logged</td>
+<td class='tra'  lang='de'>
+Nicht eingetragen</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Negative</td>
+<td class='tra'  lang='de'>
+Negativ</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Positive (LH Surge)</td>
+<td class='tra'  lang='de'>
+Positiv (LH-Anstieg)</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Peak</td>
+<td class='tra'  lang='de'>
+Spitzenwert</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Basal Temperature (BBT)</td>
+<td class='tra'  lang='de'>
+Basaltemperatur (BBT)</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+in celsius (°C)</td>
+<td class='tra'  lang='de'>
+in Celsius (°C)</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Cervical Mucus (CM)</td>
+<td class='tra'  lang='de'>
+Zervixschleim (CM)</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Dry / None</td>
+<td class='tra'  lang='de'>
+Trocken / Keine</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Sticky</td>
+<td class='tra'  lang='de'>
+Klebrig</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Creamy</td>
+<td class='tra'  lang='de'>
+Cremig</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Egg White / Stretchy</td>
+<td class='tra'  lang='de'>
+Eiweiß / Dehnbar</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Notes</td>
+<td class='tra'  lang='de'>
+Notizen</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Symptoms</td>
+<td class='tra'  lang='de'>
+Symptome</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Cramps</td>
+<td class='tra'  lang='de'>
+Krämpfe</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Bloating</td>
+<td class='tra'  lang='de'>
+Blähungen</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Breast Tenderness</td>
+<td class='tra'  lang='de'>
+Brustspannen</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Fatigue</td>
+<td class='tra'  lang='de'>
+Müdigkeit</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Headache</td>
+<td class='tra'  lang='de'>
+Kopfschmerzen</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Mood Changes</td>
+<td class='tra'  lang='de'>
+Stimmungsschwankungen</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Cravings</td>
+<td class='tra'  lang='de'>
+Heißhunger</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Preferences</td>
+<td class='tra'  lang='de'>
+Einstellungen</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Calendar</td>
+<td class='tra'  lang='de'>
+Kalender</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Week Starts On</td>
+<td class='tra'  lang='de'>
+Woche beginnt am</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Cycle Overrides</td>
+<td class='tra'  lang='de'>
+Zyklus-Überschreibungen</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Cycle Length</td>
+<td class='tra'  lang='de'>
+Zykluslänge</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Set to 0 to use automated predictions</td>
+<td class='tra'  lang='de'>
+Setze es auf 0, um automatische Vorhersagen zu verwenden</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Period Length</td>
+<td class='tra'  lang='de'>
+Dauer der Periode</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Luteal Phase Length</td>
+<td class='tra'  lang='de'>
+Länge der Lutealphase</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Days between ovulation and next period</td>
+<td class='tra'  lang='de'>
+Tage zwischen dem Eisprung und der nächsten Periode</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Notifications</td>
+<td class='tra'  lang='de'>
+Benachrichtigung</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Reminder Time</td>
+<td class='tra'  lang='de'>
+Erinnerungszeit</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Hour of the day to remind you about your period</td>
+<td class='tra'  lang='de'>
+Tageszeit, zu der Du an Deine Periode erinnert wirst</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Data and Privacy</td>
+<td class='tra'  lang='de'>
+Daten und Datenschutz</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Your data is stored locally on this device.</td>
+<td class='tra'  lang='de'>
+Deine Daten werden lokal auf diesem Gerät gespeichert.</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Database Location</td>
+<td class='tra'  lang='de'>
+Speicherort der Datenbank</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Copy Path</td>
+<td class='tra'  lang='de'>
+Pfad kopieren</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Export Data</td>
+<td class='tra'  lang='de'>
+Daten exportieren</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Save your logs to a CSV file</td>
+<td class='tra'  lang='de'>
+Speichere deine Protokolle in einer CSV-Datei</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Import Data</td>
+<td class='tra'  lang='de'>
+Daten importieren</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Restore your logs from a CSV file</td>
+<td class='tra'  lang='de'>
+Stelle Deine Protokolle aus einer CSV-Datei wieder her</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Delete All Data</td>
+<td class='tra'  lang='de'>
+Alle Daten löschen</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+WARNING: This action cannot be undone.</td>
+<td class='tra'  lang='de'>
+WARNUNG: Dieser Vorgang kann nicht rückgängig gemacht werden.</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Previous Month</td>
+<td class='tra'  lang='de'>
+Vormonat</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Next Month</td>
+<td class='tra'  lang='de'>
+Nächsten Monat</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Go to Current Month</td>
+<td class='tra'  lang='de'>
+Zum aktuellen Monat wechseln</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Main Menu</td>
+<td class='tra'  lang='de'>
+Hauptmenü</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Log Today</td>
+<td class='tra'  lang='de'>
+Heute eintragen</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Current Cycle Day</td>
+<td class='tra'  lang='de'>
+Aktueller Zyklustag</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Next Period Date</td>
+<td class='tra'  lang='de'>
+Datum der nächsten Periode</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Insights</td>
+<td class='tra'  lang='de'>
+Einblicke</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Cycle Insights</td>
+<td class='tra'  lang='de'>
+Zyklus Einblicke</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Yearly Heatmap</td>
+<td class='tra'  lang='de'>
+Jahres-Heatmap</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Period</td>
+<td class='tra'  lang='de'>
+Zeitraum</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Ovulation</td>
+<td class='tra'  lang='de'>
+Eisprung</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Pregnancy End</td>
+<td class='tra'  lang='de'>
+Ende der Schwangerschaft</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Symptom Patterns</td>
+<td class='tra'  lang='de'>
+Symptomverläufe</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Based on your median cycle from the last 6 cycles</td>
+<td class='tra'  lang='de'>
+Basierend auf Deinen Medianzyklus der letzten 6 Zyklen</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Log symptoms on the calendar to see patterns</td>
+<td class='tra'  lang='de'>
+Trage die Symptome in den Kalender ein, um Muster zu erkennen</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Cycle Overview</td>
+<td class='tra'  lang='de'>
+Zyklusübersicht</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Average Cycle Length</td>
+<td class='tra'  lang='de'>
+Durchschnittliche Zyklusdauer</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Median Cycle Length</td>
+<td class='tra'  lang='de'>
+Median der Zykluslänge</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Average Period Length</td>
+<td class='tra'  lang='de'>
+Durchschnittliche Periodendauer</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Median Period Length</td>
+<td class='tra'  lang='de'>
+Median der Periodendauer</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Cycle Health</td>
+<td class='tra'  lang='de'>
+Zyklusgesundheit</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Regularity</td>
+<td class='tra'  lang='de'>
+Regelmäßigkeit</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Based on your last 6 cycles</td>
+<td class='tra'  lang='de'>
+Basierend auf Deine letzten 6 Zyklen</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Not enough data</td>
+<td class='tra'  lang='de'>
+Nicht genügend Daten</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+All-Time Stats</td>
+<td class='tra'  lang='de'>
+Statistiken aller Zeiten</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+All-Time Average Cycle</td>
+<td class='tra'  lang='de'>
+Durchschnittlicher Zyklus seit Beginn der Aufzeichnungen</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+All-Time Average Period</td>
+<td class='tra'  lang='de'>
+Durchschnittlicher Zeitraum seit Beginn der Aufzeichnungen</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+History</td>
+<td class='tra'  lang='de'>
+Verlauf</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Total Cycles Tracked</td>
+<td class='tra'  lang='de'>
+Gesamtzahl der erfassten Zyklen</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Search your notes…</td>
+<td class='tra'  lang='de'>
+Durchsuche deine Notizen…</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Start Date</td>
+<td class='tra'  lang='de'>
+Startdatum</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+End Date</td>
+<td class='tra'  lang='de'>
+Enddatum</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Clear Date Filters</td>
+<td class='tra'  lang='de'>
+Datumsfilter löschen</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+No notes yet</td>
+<td class='tra'  lang='de'>
+Noch keine Notizen</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Your notes will appear here. Click a day on the calendar to add a note.</td>
+<td class='tra'  lang='de'>
+Deine Notizen werden hier angezeigt. Klicke auf einen Tag im Kalender, um eine Notiz hinzuzufügen.</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+View your notes</td>
+<td class='tra'  lang='de'>
+Notizen anzeigen</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Pregnancy</td>
+<td class='tra'  lang='de'>
+Schwangerschaft</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Pregnancy Tracker</td>
+<td class='tra'  lang='de'>
+Schwangerschafts-Tracker</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Track your pregnancy week by week.</td>
+<td class='tra'  lang='de'>
+Verfolge deine Schwangerschaft Woche für Woche.</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Start Pregnancy</td>
+<td class='tra'  lang='de'>
+Schwangerschaft beginnen</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Pregnancy Details</td>
+<td class='tra'  lang='de'>
+Details zur Schwangerschaft</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Last Menstrual Period (LMP)</td>
+<td class='tra'  lang='de'>
+Letzte Menstruation (LMP)</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Gestational Age</td>
+<td class='tra'  lang='de'>
+Gestationsalter</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Trimester</td>
+<td class='tra'  lang='de'>
+Trimester</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Due Date</td>
+<td class='tra'  lang='de'>
+Fälligkeitsdatum</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Days Until Due</td>
+<td class='tra'  lang='de'>
+Tage bis zum Fälligkeitstermin</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Manage</td>
+<td class='tra'  lang='de'>
+Verwalten</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Adjust LMP Date</td>
+<td class='tra'  lang='de'>
+Datum der letzten Menstruation anpassen</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Update the start date to recalculate your due date</td>
+<td class='tra'  lang='de'>
+Aktualisiere das Startdatum, um Deinen Geburtstermin neu zu berechnen</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+End Pregnancy</td>
+<td class='tra'  lang='de'>
+Schwangerschaft beenden</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Mark this pregnancy as ended</td>
+<td class='tra'  lang='de'>
+Diese Schwangerschaft als beendet markieren</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Pregnancy History</td>
+<td class='tra'  lang='de'>
+Schwangerschaftsverlauf</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Keyboard Shortcuts</td>
+<td class='tra'  lang='de'>
+Tastaturkürzel</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+About</td>
+<td class='tra'  lang='de'>
+Über</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Quit</td>
+<td class='tra'  lang='de'>
+Beenden</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+translator-credits</td>
+<td class='tra'  lang='de'>
+Übersetzerangaben</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Medical Disclaimer</td>
+<td class='tra'  lang='de'>
+Medizinischer Haftungsausschluss</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Bloom is a wellness tracker intended for personal awareness only. It is not a medical application and should not be used as a method of contraception or for medical diagnosis. The predictions provided are estimates based on historical data and should not replace professional medical advice.</td>
+<td class='tra'  lang='de'>
+Bloom ist ein Wellness-Tracker, der ausschließlich zur persönlichen Bewusstseinsbildung gedacht ist. Es ist keine medizinische Anwendung und sollte nicht als Verhütungsmethode oder zur medizinischen Diagnose verwendet werden. Die bereitgestellten Vorhersagen sind Schätzungen auf der Grundlage historischer Daten und sollten professionellen medizinischen Rat nicht ersetzen.</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Period Approaching</td>
+<td class='tra'  lang='de'>
+Die Periode steht bevor</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Your period is due in 2 days.</td>
+<td class='tra'  lang='de'>
+Deine Periode wird in 2 Tagen fällig.</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Your period is due tomorrow.</td>
+<td class='tra'  lang='de'>
+Deine Periode sollte morgen einsetzen.</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Period Expected Today</td>
+<td class='tra'  lang='de'>
+Heute erwartete Periode</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Your period is predicted to start today.</td>
+<td class='tra'  lang='de'>
+Deine Periode wird voraussichtlich heute einsetzen.</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Very Regular</td>
+<td class='tra'  lang='de'>
+Sehr regelmäßig</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Regular</td>
+<td class='tra'  lang='de'>
+Regelmäßig</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Irregular</td>
+<td class='tra'  lang='de'>
+Unregelmäßig</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Clear this day?</td>
+<td class='tra'  lang='de'>
+Diesen Tag löschen ?</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+This will permanently erase all data logged for this date.</td>
+<td class='tra'  lang='de'>
+Dadurch werden alle für diesen Tag aufgezeichneten Daten dauerhaft gelöscht.</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Cancel</td>
+<td class='tra'  lang='de'>
+Stornieren</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Clear</td>
+<td class='tra'  lang='de'>
+Löschen</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Save CSV File</td>
+<td class='tra'  lang='de'>
+CSV-Datei speichern</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Export Successful</td>
+<td class='tra'  lang='de'>
+Export erfolgreich</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Your data has been saved.</td>
+<td class='tra'  lang='de'>
+Deine Daten wurden gespeichert.</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+OK</td>
+<td class='tra'  lang='de'>
+OK</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Import CSV File</td>
+<td class='tra'  lang='de'>
+CSV-Datei importieren</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+CSV Files</td>
+<td class='tra'  lang='de'>
+CSV-Dateien</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Import Successful</td>
+<td class='tra'  lang='de'>
+Import erfolgreich</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Import Failed</td>
+<td class='tra'  lang='de'>
+Import fehlgeschlagen</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Your data has been imported.</td>
+<td class='tra'  lang='de'>
+Deine Daten wurden importiert.</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Delete All Data?</td>
+<td class='tra'  lang='de'>
+Alle Daten löschen?</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+This will permanently erase all your logged cycles and symptoms. This action cannot be undone.</td>
+<td class='tra'  lang='de'>
+Dadurch werden alle Deine aufgezeichneten Zyklen und Symptome dauerhaft gelöscht. Diese Aktion kann nicht rückgängig gemacht werden.</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Delete</td>
+<td class='tra'  lang='de'>
+Löschen</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Data Deleted</td>
+<td class='tra'  lang='de'>
+Daten gelöscht</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+All your data has been successfully removed.</td>
+<td class='tra'  lang='de'>
+Alle Deine Daten wurden erfolgreich entfernt.</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Not started</td>
+<td class='tra'  lang='de'>
+Nicht begonnen</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+First Trimester</td>
+<td class='tra'  lang='de'>
+Erstes Trimester</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Second Trimester</td>
+<td class='tra'  lang='de'>
+Zweites Trimester</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Third Trimester</td>
+<td class='tra'  lang='de'>
+Drittes Trimester</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Post-term</td>
+<td class='tra'  lang='de'>
+Nachfrist</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Application</td>
+<td class='tra'  lang='de'>
+Anwendung</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Navigation</td>
+<td class='tra'  lang='de'>
+Navigation</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Search Notes</td>
+<td class='tra'  lang='de'>
+Notizen durchsuchen</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Please log a period on the calendar first to calculate a due date.</td>
+<td class='tra'  lang='de'>
+Bitte trage zunächst einen Zeitraum in den Kalender ein, um einen Fälligkeitstermin zu berechnen.</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Select the first day of your last menstrual period:</td>
+<td class='tra'  lang='de'>
+Wähle den ersten Tag Deiner letzten Menstruation aus:</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Save Changes</td>
+<td class='tra'  lang='de'>
+Änderungen speichern</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Select the date the pregnancy ended:</td>
+<td class='tra'  lang='de'>
+Wähle das Datum aus, an dem die Schwangerschaft endete:</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+End date cannot be in the future.</td>
+<td class='tra'  lang='de'>
+Das Enddatum darf nicht in der Zukunft liegen.</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Pregnancy marked as ended.</td>
+<td class='tra'  lang='de'>
+Die Schwangerschaft wurde als beendet markiert.</td>
+</tr>
+<tr class='i untrans'>
+<td class='src'  lang='en'>
+Sun</td>
+<td class='tra'  lang='de'>
+</td>
+</tr>
+<tr class='i untrans'>
+<td class='src'  lang='en'>
+Mon</td>
+<td class='tra'  lang='de'>
+</td>
+</tr>
+<tr class='i untrans'>
+<td class='src'  lang='en'>
+Tues</td>
+<td class='tra'  lang='de'>
+</td>
+</tr>
+<tr class='i untrans'>
+<td class='src'  lang='en'>
+Wed</td>
+<td class='tra'  lang='de'>
+</td>
+</tr>
+<tr class='i untrans'>
+<td class='src'  lang='en'>
+Thu</td>
+<td class='tra'  lang='de'>
+</td>
+</tr>
+<tr class='i untrans'>
+<td class='src'  lang='en'>
+Fri</td>
+<td class='tra'  lang='de'>
+</td>
+</tr>
+<tr class='i untrans'>
+<td class='src'  lang='en'>
+Sat</td>
+<td class='tra'  lang='de'>
+</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Predicted Period</td>
+<td class='tra'  lang='de'>
+Prognostizierter Zeitraum</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Predicted Ovulation</td>
+<td class='tra'  lang='de'>
+Voraussichtlicher Eisprung</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Pregnancy Ended</td>
+<td class='tra'  lang='de'>
+Die Schwangerschaft wurde beendet</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Today</td>
+<td class='tra'  lang='de'>
+Heute</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Currently Pregnant</td>
+<td class='tra'  lang='de'>
+Derzeit schwanger</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Tracking paused</td>
+<td class='tra'  lang='de'>
+Verfolgung angehalten</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+No data logged yet</td>
+<td class='tra'  lang='de'>
+Noch keine Daten registriert</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Log your first period to see predictions</td>
+<td class='tra'  lang='de'>
+Trage Deine erste Periode ein, um Prognosen zu sehen</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Menstruation</td>
+<td class='tra'  lang='de'>
+Menstruation</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Expected. Log it when it starts.</td>
+<td class='tra'  lang='de'>
+Das war zu erwarten. Protokolliere es, sobald es losgeht.</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Expected today</td>
+<td class='tra'  lang='de'>
+Wird heute erwartet</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Unknown</td>
+<td class='tra'  lang='de'>
+Unbekannt</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+No data yet</td>
+<td class='tra'  lang='de'>
+Noch keine Daten</td>
+</tr>
+<tr class='i untrans'>
+<td class='src'  lang='en'>
+0</td>
+<td class='tra'  lang='de'>
+</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+No matching notes</td>
+<td class='tra'  lang='de'>
+Keine passenden Notizen</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Try a different search term.</td>
+<td class='tra'  lang='de'>
+Versuche es mit einem anderen Suchbegriff.</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Undo</td>
+<td class='tra'  lang='de'>
+Rückgängig</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Changes reverted</td>
+<td class='tra'  lang='de'>
+Änderungen rückgängig gemacht</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Follicular</td>
+<td class='tra'  lang='de'>
+Follikulär</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Luteal</td>
+<td class='tra'  lang='de'>
+Lutealphase</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Today!</td>
+<td class='tra'  lang='de'>
+Heute!</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Delete this record</td>
+<td class='tra'  lang='de'>
+Diesen Datensatz löschen</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Delete Pregnancy Record?</td>
+<td class='tra'  lang='de'>
+Schwangerschaftsdatensatz löschen?</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+This will permanently remove this record from your history.</td>
+<td class='tra'  lang='de'>
+Dadurch wird dieser Eintrag dauerhaft aus Deinem Verlauf gelöscht.</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Record deleted.</td>
+<td class='tra'  lang='de'>
+Datensatz gelöscht.</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Tenderness</td>
+<td class='tra'  lang='de'>
+Zärtlichkeit</td>
+</tr>
+<tr class='i'>
+<td class='src'  lang='en'>
+Mood</td>
+<td class='tra'  lang='de'>
+Stimmung</td>
+</tr>
+<tr class='i untrans'>
+<td class='src'  lang='en'>
+M</td>
+<td class='tra'  lang='de'>
+</td>
+</tr>
+<tr class='i untrans'>
+<td class='src'  lang='en'>
+F</td>
+<td class='tra'  lang='de'>
+</td>
+</tr>
+<tr class='i untrans'>
+<td class='src'  lang='en'>
+O</td>
+<td class='tra'  lang='de'>
+</td>
+</tr>
+<tr class='i untrans'>
+<td class='src'  lang='en'>
+L</td>
+<td class='tra'  lang='de'>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</body>
+</html>
