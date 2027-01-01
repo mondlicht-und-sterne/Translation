@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Bloom\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-30 23:43+0000\n"
-"PO-Revision-Date: 2027-01-01 20:12+0100\n"
+"PO-Revision-Date: 2027-01-01 20:22+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: de\n"
@@ -922,7 +922,7 @@ msgstr "Noch keine Daten"
 
 #: src/window.vala:552
 msgid "0"
-msgstr ""
+msgstr "0"
 
 #: src/window.vala:575
 msgid "No matching notes"
@@ -978,16 +978,16 @@ msgstr "Stimmung"
 
 #: src/window.vala:979
 msgid "M"
-msgstr ""
+msgstr "M"
 
 #: src/window.vala:979
 msgid "F"
-msgstr ""
+msgstr "F"
 
 #: src/window.vala:979
 msgid "O"
-msgstr ""
+msgstr "O"
 
 #: src/window.vala:979
 msgid "L"
-msgstr ""
+msgstr "L"
